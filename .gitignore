@@ -1,0 +1,38 @@
+# Dependências de desenvolvimento
+node_modules/
+.npm/
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Arquivos de backup, dados pessoais e fotos voluntárias geradas pelo usuário
+*.backup.json
+*.encrypted
+backups/
+export/
+*.xlsx
+*.csv
+!templates/*.xlsx
+!templates/*.csv
+!templates/*.json
+uploads/
+photos/
+*.jpg
+*.jpeg
+*.png
+!assets/icons/*.png
+!assets/exercises/*.png
+!assets/exercises/*.svg
+!assets/icons/*.svg
+
+# Logs e ambiente
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

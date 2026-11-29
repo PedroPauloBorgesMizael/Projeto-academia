@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/backup.schema.json",
+  "title": "TreineMeBackup",
+  "description": "Arquivo de backup dos dados locais do Treine-me",
+  "type": "object",
+  "required": ["schemaVersion", "type", "backupId", "createdAt", "formatVersion"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "treine-me-backup"
+    },
+    "backupId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "formatVersion": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["single-profile", "all-profiles"],
+      "default": "single-profile"
+    },
+    "targetProfileId": {
+      "type": ["string", "null"]
+    },
+    "encrypted": {
+      "type": "boolean",
+      "default": false
+    },
+    "cryptoMetadata": {
+      "type": ["object", "null"],
+      "properties": {
+        "algorithm": { "type": "string", "const": "AES-GCM" },
+        "kdf": { "type": "string", "const": "PBKDF2-SHA256" },
+        "iterations": { "type": "integer" },
+        "salt": { "type": "string" },
+        "iv": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "includesPhotos": {
+      "type": "boolean",
+      "default": false
+    },
+    "stores": {
+      "type": "object",
+      "description": "Contém os dados exportados dos object stores do IndexedDB ou payload cifrado em base64",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

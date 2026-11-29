@@ -1,0 +1,32 @@
+{
+  "name": "treine-me",
+  "version": "1.0.0",
+  "description": "Plataforma Local-First de treinamento, evolução física e acompanhamento personalizado por IA externa",
+  "main": "index.html",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint js/",
+    "build:vendor": "node scripts/vendor-setup.js"
+  },
+  "keywords": [
+    "pwa",
+    "local-first",
+    "workout",
+    "musculacao",
+    "treino",
+    "gym",
+    "indexeddb"
+  ],
+  "author": "Treine-me Team",
+  "license": "MIT",
+  "devDependencies": {
+    "chart.js": "^4.6.2",
+    "fake-indexeddb": "^6.0.0",
+    "vitest": "^2.1.8",
+    "xlsx": "^0.18.5"
+  }
+}

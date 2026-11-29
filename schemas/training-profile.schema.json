@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/training-profile.schema.json",
+  "title": "TrainingProfile",
+  "description": "Perfil de treinamento do usuário no Treine-me",
+  "type": "object",
+  "required": ["schemaVersion", "type", "profileId", "displayName"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "training-profile"
+    },
+    "profileId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "age": {
+      "type": ["integer", "null"],
+      "minimum": 12,
+      "maximum": 120
+    },
+    "heightCm": {
+      "type": ["number", "null"],
+      "minimum": 50,
+      "maximum": 260
+    },
+    "weightKg": {
+      "type": ["number", "null"],
+      "minimum": 25,
+      "maximum": 350
+    },
+    "gender": {
+      "type": ["string", "null"],
+      "enum": ["masculino", "feminino", "outro", "nao-informado", null]
+    },
+    "unitSystem": {
+      "type": "string",
+      "enum": ["metric", "imperial"],
+      "default": "metric"
+    },
+    "experienceLevel": {
+      "type": ["string", "null"],
+      "enum": ["iniciante", "intermediario", "avancado", "retornando", null]
+    },
+    "weeklyFrequency": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "maximum": 7
+    },
+    "sessionDurationMinutes": {
+      "type": ["integer", "null"],
+      "minimum": 15,
+      "maximum": 240
+    },
+    "availableEquipment": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "limitations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "preferences": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "sleepHours": {
+      "type": ["number", "null"],
+      "minimum": 0,
+      "maximum": 24
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

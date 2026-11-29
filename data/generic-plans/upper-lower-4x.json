@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "type": "workout-plan",
+  "planId": "modelo-upper-lower-4x",
+  "profileId": null,
+  "version": 1,
+  "name": "Upper / Lower (4 dias)",
+  "description": "Divisão clássica superior/inferior para 4 dias semanais (ex.: Seg/Ter/Qui/Sex). Excelente distribuição de volume e recuperação.",
+  "durationWeeks": 8,
+  "phases": [
+    {
+      "id": "fase-1",
+      "name": "Fase Base",
+      "startWeek": 1,
+      "endWeek": 8
+    }
+  ],
+  "days": [
+    {
+      "id": "ul-upper-1",
+      "name": "Upper 1 (Superior A)",
+      "sequence": 1,
+      "suggestedWeekday": 1,
+      "exercises": [
+        {
+          "exerciseId": "supino-reto-barra",
+          "name": "Supino Reto com Barra",
+          "loadMode": "total-weight",
+          "order": 1,
+          "prescription": { "sets": 4, "repsMin": 6, "repsMax": 8, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 120 }
+        },
+        {
+          "exerciseId": "puxada-alta-frontal",
+          "name": "Puxada Alta Frontal",
+          "loadMode": "machine",
+          "order": 2,
+          "prescription": { "sets": 4, "repsMin": 8, "repsMax": 10, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "desenvolvimento-halteres",
+          "name": "Desenvolvimento com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 3,
+          "prescription": { "sets": 3, "repsMin": 8, "repsMax": 12, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "remada-baixa-triangulo",
+          "name": "Remada Baixa com Triângulo",
+          "loadMode": "machine",
+          "order": 4,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "triceps-pulley-corda",
+          "name": "Tríceps Pulley com Corda",
+          "loadMode": "machine",
+          "order": 5,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "rosca-direta-barra-w",
+          "name": "Rosca Direta com Barra W",
+          "loadMode": "total-weight",
+          "order": 6,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        }
+      ]
+    },
+    {
+      "id": "ul-lower-1",
+      "name": "Lower 1 (Inferior A)",
+      "sequence": 2,
+      "suggestedWeekday": 2,
+      "exercises": [
+        {
+          "exerciseId": "agachamento-livre-barra",
+          "name": "Agachamento Livre com Barra",
+          "loadMode": "total-weight",
+          "order": 1,
+          "prescription": { "sets": 4, "repsMin": 6, "repsMax": 8, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 150 }
+        },
+        {
+          "exerciseId": "stiff-barra",
+          "name": "Stiff com Barra",
+          "loadMode": "total-weight",
+          "order": 2,
+          "prescription": { "sets": 3, "repsMin": 8, "repsMax": 10, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 120 }
+        },
+        {
+          "exerciseId": "leg-press-45",
+          "name": "Leg Press 45 Graus",
+          "loadMode": "machine",
+          "order": 3,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "mesa-flexora",
+          "name": "Mesa Flexora",
+          "loadMode": "machine",
+          "order": 4,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "panturrilha-em-pe-maquina",
+          "name": "Panturrilha em Pé na Máquina",
+          "loadMode": "machine",
+          "order": 5,
+          "prescription": { "sets": 4, "repsMin": 12, "repsMax": 15, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "abdominal-infra-paralela",
+          "name": "Abdominal Infra nas Paralelas",
+          "loadMode": "bodyweight",
+          "order": 6,
+          "prescription": { "sets": 3, "repsMin": 12, "repsMax": 15, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        }
+      ]
+    },
+    {
+      "id": "ul-upper-2",
+      "name": "Upper 2 (Superior B)",
+      "sequence": 3,
+      "suggestedWeekday": 4,
+      "exercises": [
+        {
+          "exerciseId": "supino-inclinado-halteres",
+          "name": "Supino Inclinado com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 1,
+          "prescription": { "sets": 4, "repsMin": 8, "repsMax": 10, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "remada-curvada-barra",
+          "name": "Remada Curvada com Barra",
+          "loadMode": "total-weight",
+          "order": 2,
+          "prescription": { "sets": 4, "repsMin": 8, "repsMax": 10, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "elevacao-lateral-halteres",
+          "name": "Elevação Lateral com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 3,
+          "prescription": { "sets": 4, "repsMin": 12, "repsMax": 15, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "peck-deck",
+          "name": "Peck Deck (Voador Máquina)",
+          "loadMode": "machine",
+          "order": 4,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "face-pull",
+          "name": "Face Pull na Polia",
+          "loadMode": "machine",
+          "order": 5,
+          "prescription": { "sets": 3, "repsMin": 12, "repsMax": 15, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "rosca-martelo-halteres",
+          "name": "Rosca Martelo com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 6,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        }
+      ]
+    },
+    {
+      "id": "ul-lower-2",
+      "name": "Lower 2 (Inferior B)",
+      "sequence": 4,
+      "suggestedWeekday": 5,
+      "exercises": [
+        {
+          "exerciseId": "elevacao-pelvica-barra",
+          "name": "Elevação Pélvica com Barra",
+          "loadMode": "total-weight",
+          "order": 1,
+          "prescription": { "sets": 4, "repsMin": 8, "repsMax": 10, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 120 }
+        },
+        {
+          "exerciseId": "leg-press-45",
+          "name": "Leg Press 45 Graus",
+          "loadMode": "machine",
+          "order": 2,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 90 }
+        },
+        {
+          "exerciseId": "cadeira-extensora",
+          "name": "Cadeira Extensora",
+          "loadMode": "machine",
+          "order": 3,
+          "prescription": { "sets": 3, "repsMin": 12, "repsMax": 15, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "mesa-flexora",
+          "name": "Mesa Flexora",
+          "loadMode": "machine",
+          "order": 4,
+          "prescription": { "sets": 3, "repsMin": 10, "repsMax": 12, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "panturrilha-em-pe-maquina",
+          "name": "Panturrilha em Pé na Máquina",
+          "loadMode": "machine",
+          "order": 5,
+          "prescription": { "sets": 4, "repsMin": 12, "repsMax": 15, "targetRirMin": 1, "targetRirMax": 2, "restSeconds": 60 }
+        },
+        {
+          "exerciseId": "prancha-isometrica",
+          "name": "Prancha Isométrica",
+          "loadMode": "duration",
+          "order": 6,
+          "prescription": { "sets": 3, "durationSecondsMin": 45, "durationSecondsMax": 60, "targetRirMin": 2, "targetRirMax": 3, "restSeconds": 60 }
+        }
+      ]
+    }
+  ]
+}

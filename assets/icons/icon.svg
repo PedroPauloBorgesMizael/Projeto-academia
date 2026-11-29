@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gymGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#292E29"/>
+      <stop offset="100%" stop-color="#141714"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#BCF36B" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Fundo escuro esportivo com cantos arredondados -->
+  <rect width="512" height="512" rx="112" fill="url(#gymGrad)"/>
+  <!-- Borda discreta -->
+  <rect width="508" height="508" x="2" y="2" rx="110" fill="none" stroke="#2d352d" stroke-width="4"/>
+  
+  <!-- Símbolo: Halter moderno estilizado com letra T em destaque verde #BCF36B -->
+  <g transform="translate(100, 100)" filter="url(#glow)">
+    <!-- Barra central -->
+    <rect x="36" y="144" width="240" height="24" rx="12" fill="#F4F5F4"/>
+    <!-- Anilhas esquerdas -->
+    <rect x="40" y="80" width="32" height="152" rx="12" fill="#BCF36B"/>
+    <rect x="12" y="104" width="22" height="104" rx="8" fill="#A3AAA3"/>
+    <!-- Anilhas direitas -->
+    <rect x="240" y="80" width="32" height="152" rx="12" fill="#BCF36B"/>
+    <rect x="278" y="104" width="22" height="104" rx="8" fill="#A3AAA3"/>
+    <!-- Letra T sutil e moderna no topo -->
+    <path d="M126 50 L186 50 M156 50 L156 120" stroke="#BCF36B" stroke-width="20" stroke-linecap="round"/>
+  </g>
+</svg>

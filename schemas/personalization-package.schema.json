@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/personalization-package.schema.json",
+  "title": "PersonalizationPackage",
+  "description": "Pacote completo de personalização gerado por IA externa (ex.: ChatGPT) para importação no Treine-me",
+  "type": "object",
+  "required": ["schemaVersion", "type", "packageId", "createdAt", "source", "target"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "personalization-package"
+    },
+    "packageId": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "type": "string" },
+        "name": { "type": "string" },
+        "model": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "target": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["create-profile", "update-profile"]
+        },
+        "profileId": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": ["object", "null"],
+      "properties": {
+        "displayName": { "type": ["string", "null"] },
+        "age": { "type": ["integer", "null"] },
+        "heightCm": { "type": ["number", "null"] },
+        "weightKg": { "type": ["number", "null"] },
+        "gender": { "type": ["string", "null"] },
+        "experienceLevel": { "type": ["string", "null"] },
+        "weeklyFrequency": { "type": ["integer", "null"] },
+        "sessionDurationMinutes": { "type": ["integer", "null"] },
+        "availableEquipment": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "preferences": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "sleepHours": { "type": ["number", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "objectives": {
+      "type": ["object", "null"],
+      "properties": {
+        "originalDescription": { "type": "string" },
+        "primary": { "type": ["string", "null"] },
+        "secondary": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": ["object", "null"],
+      "properties": {
+        "assessmentDate": { "type": "string" },
+        "observations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "strengths": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "developmentPriorities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["muscleId", "priority"],
+            "properties": {
+              "muscleId": { "type": "string" },
+              "priority": { "type": "integer", "minimum": 1, "maximum": 5 },
+              "justification": { "type": "string" },
+              "suggestedStrategy": { "type": "string" },
+              "notes": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "strategy": {
+      "type": ["object", "null"],
+      "properties": {
+        "split": { "type": ["string", "null"] },
+        "weeklyFrequency": { "type": ["integer", "null"] },
+        "phases": { "type": "array" },
+        "progressionRules": { "type": "array", "items": { "type": "string" } },
+        "recoveryRecommendations": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    "workoutPlan": {
+      "type": ["object", "null"]
+    },
+    "suggestedGoals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "targetValue", "unit"],
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "targetValue": { "type": "number" },
+          "unit": { "type": "string" },
+          "targetDate": { "type": ["string", "null"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "followUp": {
+      "type": ["object", "null"],
+      "properties": {
+        "reviewFrequencyDays": { "type": "integer" },
+        "measurementFrequencyDays": { "type": "integer" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

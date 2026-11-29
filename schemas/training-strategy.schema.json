@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/training-strategy.schema.json",
+  "title": "TrainingStrategy",
+  "description": "Estratégia e periodização de treinamento do usuário",
+  "type": "object",
+  "required": ["schemaVersion", "type", "strategyId", "profileId", "split"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "training-strategy"
+    },
+    "strategyId": {
+      "type": "string"
+    },
+    "profileId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["full-body", "upper-lower", "push-pull-legs", "ab", "abc", "abcd", "abcde", "custom"]
+    },
+    "splitDescription": {
+      "type": "string"
+    },
+    "weeklyFrequency": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+    },
+    "estimatedSessionDurationMinutes": {
+      "type": "integer"
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "startWeek", "endWeek"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "startWeek": { "type": "integer", "minimum": 1 },
+          "endWeek": { "type": "integer", "minimum": 1 },
+          "focus": { "type": "string" },
+          "rirTargetMin": { "type": "number", "minimum": 0, "maximum": 5 },
+          "rirTargetMax": { "type": "number", "minimum": 0, "maximum": 5 },
+          "volumeTargetDescription": { "type": "string" },
+          "repetitionRanges": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "progressionRules": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "phaseAdvancementCriteria": {
+      "type": "string"
+    },
+    "recoveryRecommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "suggestedReviewDate": {
+      "type": ["string", "null"]
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

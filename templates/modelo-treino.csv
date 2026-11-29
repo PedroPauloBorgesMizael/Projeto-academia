@@ -1,0 +1,14 @@
+# Treine-me - Modelo de Ficha de Treino CSV
+# Preencha as linhas abaixo respeitando a ordem das colunas
+# Colunas: diaId,diaNome,sequencia,exercicioId,exercicioNome,ordem,modoCarga,series,repsMin,repsMax,descansoSegundos,rirMin,rirMax,observacoes
+dia-a,Treino A - Peito e Tríceps,1,supino-reto-barra,Supino Reto com Barra,1,total-weight,4,8,10,120,2,3,Aquecer bem
+dia-a,Treino A - Peito e Tríceps,1,supino-inclinado-halteres,Supino Inclinado com Halteres,2,per-dumbbell,3,8,12,90,2,3,Banco 30 graus
+dia-a,Treino A - Peito e Tríceps,1,crucifixo-polia-crossover,Crucifixo na Polia (Crossover),3,total-weight,3,10,12,60,1,2,Contração no pico
+dia-a,Treino A - Peito e Tríceps,1,triceps-pulley-corda,Tríceps Pulley com Corda,4,machine,3,10,12,60,1,2,
+dia-b,Treino B - Costas e Bíceps,2,puxada-alta-frontal,Puxada Alta Frontal,1,machine,4,8,10,90,2,3,
+dia-b,Treino B - Costas e Bíceps,2,remada-baixa-triangulo,Remada Baixa com Triângulo,2,machine,3,10,12,90,2,3,
+dia-b,Treino B - Costas e Bíceps,2,rosca-direta-barra-w,Rosca Direta com Barra W,3,total-weight,3,10,12,60,1,2,
+dia-c,Treino C - Pernas e Ombros,3,agachamento-livre-barra,Agachamento Livre com Barra,1,total-weight,4,6,8,150,2,3,Base estável
+dia-c,Treino C - Pernas e Ombros,3,leg-press-45,Leg Press 45 Graus,2,machine,3,10,12,90,2,3,
+dia-c,Treino C - Pernas e Ombros,3,desenvolvimento-halteres,Desenvolvimento com Halteres,3,per-dumbbell,3,8,12,90,2,3,
+dia-c,Treino C - Pernas e Ombros,3,elevacao-lateral-halteres,Elevação Lateral com Halteres,4,per-dumbbell,4,12,15,60,1,2,

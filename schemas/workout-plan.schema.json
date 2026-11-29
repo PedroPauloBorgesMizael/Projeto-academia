@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/workout-plan.schema.json",
+  "title": "WorkoutPlan",
+  "description": "Ficha e prescrição estruturada de treinos no Treine-me",
+  "type": "object",
+  "required": ["schemaVersion", "type", "planId", "name", "days"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "workout-plan"
+    },
+    "planId": {
+      "type": "string"
+    },
+    "profileId": {
+      "type": ["string", "null"]
+    },
+    "version": {
+      "type": "integer",
+      "default": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "durationWeeks": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "startDate": {
+      "type": ["string", "null"]
+    },
+    "endDate": {
+      "type": ["string", "null"]
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "phases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "startWeek": { "type": "integer" },
+          "endWeek": { "type": "integer" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "days": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "sequence", "exercises"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 1 },
+          "suggestedWeekday": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "maximum": 6
+          },
+          "exercises": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["exerciseId", "name", "prescription"],
+              "properties": {
+                "exerciseId": { "type": "string" },
+                "name": { "type": "string" },
+                "loadMode": {
+                  "type": "string",
+                  "enum": [
+                    "per-dumbbell",
+                    "total-weight",
+                    "bodyweight",
+                    "bodyweight-plus-weight",
+                    "assisted",
+                    "machine",
+                    "duration"
+                  ],
+                  "default": "per-dumbbell"
+                },
+                "order": { "type": "integer" },
+                "prescription": {
+                  "type": "object",
+                  "required": ["sets", "restSeconds"],
+                  "properties": {
+                    "sets": { "type": "integer", "minimum": 1 },
+                    "repsMin": { "type": ["integer", "null"] },
+                    "repsMax": { "type": ["integer", "null"] },
+                    "durationSecondsMin": { "type": ["integer", "null"] },
+                    "durationSecondsMax": { "type": ["integer", "null"] },
+                    "targetRirMin": { "type": ["number", "null"] },
+                    "targetRirMax": { "type": ["number", "null"] },
+                    "restSeconds": { "type": "integer", "minimum": 0 }
+                  },
+                  "additionalProperties": false
+                },
+                "phaseOverrides": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["phaseId"],
+                    "properties": {
+                      "phaseId": { "type": "string" },
+                      "sets": { "type": "integer" },
+                      "repsMin": { "type": "integer" },
+                      "repsMax": { "type": "integer" },
+                      "targetRirMin": { "type": "number" },
+                      "targetRirMax": { "type": "number" },
+                      "restSeconds": { "type": "integer" }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "alternativeExerciseIds": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "notes": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

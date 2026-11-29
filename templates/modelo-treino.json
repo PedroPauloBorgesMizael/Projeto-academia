@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "type": "workout-plan",
+  "planId": "modelo-personalizado-exemplo",
+  "name": "Meu Treino ABC",
+  "description": "Ficha personalizada organizada em 3 sessões semanais",
+  "durationWeeks": 8,
+  "phases": [
+    {
+      "id": "fase-hipertrofia",
+      "name": "Hipertrofia Base",
+      "startWeek": 1,
+      "endWeek": 8
+    }
+  ],
+  "days": [
+    {
+      "id": "dia-a",
+      "name": "Treino A - Peito, Ombros e Tríceps",
+      "sequence": 1,
+      "suggestedWeekday": 1,
+      "exercises": [
+        {
+          "exerciseId": "supino-inclinado-halteres",
+          "name": "Supino Inclinado com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 1,
+          "prescription": {
+            "sets": 4,
+            "repsMin": 8,
+            "repsMax": 10,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 90
+          },
+          "alternativeExerciseIds": ["supino-reto-barra"],
+          "notes": "Foco na porção clavicular do peitoral."
+        },
+        {
+          "exerciseId": "elevacao-lateral-halteres",
+          "name": "Elevação Lateral com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 2,
+          "prescription": {
+            "sets": 4,
+            "repsMin": 12,
+            "repsMax": 15,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": [],
+          "notes": ""
+        },
+        {
+          "exerciseId": "triceps-pulley-corda",
+          "name": "Tríceps Pulley com Corda",
+          "loadMode": "machine",
+          "order": 3,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": [],
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}

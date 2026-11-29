@@ -1,0 +1,216 @@
+/* Layout Geral e Estrutura Mobile */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-top: var(--safe-top);
+  padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 32px);
+}
+
+/* Cabeçalho da Aplicação */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(16, 18, 16, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: var(--spacing-3) var(--spacing-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.app-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.app-title {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-main);
+}
+
+.app-title span {
+  color: var(--primary);
+}
+
+.profile-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--spacing-1) var(--spacing-3);
+  border-radius: var(--radius-full);
+  color: var(--text-main);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Conteúdo Principal */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--spacing-4);
+}
+
+/* Barra de Navegação Flutuante com Líquido Gravitacional Verde */
+.bottom-nav {
+  position: fixed;
+  bottom: calc(14px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 440px;
+  height: 60px;
+  z-index: 200;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--nav-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 20px rgba(188, 243, 107, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* O "Fluido" Líquido Verde que corre para o botão escolhido */
+.nav-liquid-blob {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  height: 48px;
+  width: 48px;
+  border-radius: var(--radius-full);
+  background: var(--nav-active-gradient);
+  box-shadow: 0 4px 22px var(--nav-active-glow), 0 0 14px rgba(188, 243, 107, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  z-index: 1;
+  transition: left 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+              width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              transform 0.35s ease,
+              opacity 0.2s ease;
+  will-change: left, width, transform;
+  opacity: 0;
+  transform-origin: center center;
+}
+
+.nav-liquid-blob.active {
+  opacity: 1;
+}
+
+/* Deformação de esticamento gravitacional durante o movimento */
+.nav-liquid-blob.grav-stretch {
+  transform: scaleX(1.24) scaleY(0.86);
+}
+
+.nav-liquid-blob.grav-bounce {
+  animation: liquidBounce 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes liquidBounce {
+  0% { transform: scaleX(1.24) scaleY(0.86); }
+  40% { transform: scaleX(0.9) scaleY(1.12); }
+  75% { transform: scaleX(1.04) scaleY(0.97); }
+  100% { transform: scale(1); }
+}
+
+.nav-item {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: var(--radius-full);
+  color: var(--nav-inactive-color);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  outline: none;
+  transition: color 0.25s ease, transform 0.2s ease;
+  padding: 0;
+}
+
+.nav-item:hover {
+  color: var(--nav-inactive-hover);
+}
+
+.nav-item:active {
+  transform: scale(0.92);
+}
+
+.nav-item svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              color 0.25s ease,
+              filter 0.25s ease;
+}
+
+/* Quando o líquido preenche o botão ativo */
+.nav-item.active {
+  color: #101210;
+}
+
+.nav-item.active svg {
+  color: #101210;
+  transform: scale(1.16);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Animação Suave de Transição entre Páginas */
+@keyframes viewPageTransition {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.view-animated {
+  animation: viewPageTransition 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Barra de Timer Flutuante posicionada acima da barra de navegação */
+.floating-timer-bar {
+  position: fixed;
+  bottom: calc(82px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 480px;
+  z-index: 150;
+  background: var(--surface-secondary);
+  border: 1px solid var(--primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 14px var(--primary-glow);
+  border-radius: var(--radius-full);
+  padding: var(--spacing-2) var(--spacing-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/weekly-report.schema.json",
+  "title": "WeeklyReport",
+  "description": "Relatório semanal de desempenho, adesão e recuperação para envio ao assistente de IA",
+  "type": "object",
+  "required": ["schemaVersion", "type", "reportId", "profileId", "periodStart", "periodEnd", "summary"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "weekly-report"
+    },
+    "reportId": {
+      "type": "string"
+    },
+    "profileId": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "periodStart": {
+      "type": "string"
+    },
+    "periodEnd": {
+      "type": "string"
+    },
+    "profileSnapshot": {
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string" },
+        "experienceLevel": { "type": ["string", "null"] },
+        "primaryObjective": { "type": ["string", "null"] },
+        "activeSplit": { "type": ["string", "null"] },
+        "activePlanName": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "summary": {
+      "type": "object",
+      "required": ["plannedSessionsCount", "completedSessionsCount", "partialSessionsCount", "missedSessionsCount"],
+      "properties": {
+        "plannedSessionsCount": { "type": "integer" },
+        "completedSessionsCount": { "type": "integer" },
+        "partialSessionsCount": { "type": "integer" },
+        "missedSessionsCount": { "type": "integer" },
+        "adherenceRatePercentage": { "type": "number" },
+        "totalVolumeKg": { "type": "number" },
+        "totalSetsCompleted": { "type": "integer" },
+        "averageSessionDurationMinutes": { "type": "number" }
+      },
+      "additionalProperties": false
+    },
+    "sessionDetails": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "muscleVolumeDistribution": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" }
+    },
+    "bodyEvolution": {
+      "type": "object",
+      "properties": {
+        "weightStartKg": { "type": ["number", "null"] },
+        "weightEndKg": { "type": ["number", "null"] },
+        "weightDeltaKg": { "type": ["number", "null"] },
+        "recordedMeasurements": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "recoveryAndWellbeing": {
+      "type": "object",
+      "properties": {
+        "averageSleepHours": { "type": ["number", "null"] },
+        "averageSleepQuality": { "type": ["number", "null"] },
+        "averagePerceivedEffort": { "type": ["number", "null"] },
+        "averageDiscomfortLevel": { "type": ["number", "null"] },
+        "reportedPains": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "personalRecordsBroken": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "userObservations": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

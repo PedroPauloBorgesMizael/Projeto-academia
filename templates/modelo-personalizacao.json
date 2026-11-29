@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "type": "personalization-package",
+  "packageId": "pkg-exemplo-personalizacao-001",
+  "createdAt": "2026-11-28T12:00:00Z",
+  "source": {
+    "type": "external-training-assistant",
+    "name": "ChatGPT Treine-me Assistant"
+  },
+  "target": {
+    "mode": "create-profile",
+    "profileId": null
+  },
+  "profile": {
+    "displayName": "Atleta Exemplo",
+    "age": 28,
+    "heightCm": 178,
+    "weightKg": 76.5,
+    "gender": "masculino",
+    "experienceLevel": "intermediario",
+    "weeklyFrequency": 4,
+    "sessionDurationMinutes": 60,
+    "availableEquipment": ["academia-completa", "halteres", "barras", "maquinas", "cabos"],
+    "limitations": [],
+    "preferences": ["dar ênfase em ombros e dorsais"],
+    "sleepHours": 7.5
+  },
+  "objectives": {
+    "originalDescription": "Quero ganhar massa muscular de maneira equilibrada, com foco em ombros e costas, mantendo boa definição.",
+    "primary": "Hipertrofia e desenvolvimento equilibrado",
+    "secondary": ["Melhoria da postura", "Densidade dorsal"]
+  },
+  "assessment": {
+    "assessmentDate": "2026-11-28",
+    "observations": [
+      "Boa mobilidade geral de ombros e quadris",
+      "Estrutura favorável para desenvolvimento escapular"
+    ],
+    "strengths": ["Quadríceps e peitoral bem responsivos"],
+    "developmentPriorities": [
+      {
+        "muscleId": "deltoides-laterais",
+        "priority": 5,
+        "justification": "Aumentar a largura dos ombros para melhorar a linha em V.",
+        "suggestedStrategy": "Maior frequência semanal e controle da fase excêntrica.",
+        "notes": "Executar no início ou meio da sessão com volume de 12 a 16 séries semanais."
+      },
+      {
+        "muscleId": "dorsais",
+        "priority": 4,
+        "justification": "Expandir a largura das costas para proporção visual.",
+        "suggestedStrategy": "Puxadas verticais e remadas unilaterais.",
+        "notes": ""
+      }
+    ],
+    "limitations": ["Leve desconforto lombar em cargas axiais excessivas; priorizar suporte no banco."]
+  },
+  "strategy": {
+    "split": "upper-lower",
+    "weeklyFrequency": 4,
+    "phases": [
+      {
+        "id": "fase-1",
+        "name": "Fase de Acúmulo de Volume",
+        "startWeek": 1,
+        "endWeek": 4,
+        "focus": "Volume progressivo com RIR 2-3",
+        "rirTargetMin": 2,
+        "rirTargetMax": 3
+      },
+      {
+        "id": "fase-2",
+        "name": "Fase de Intensificação",
+        "startWeek": 5,
+        "endWeek": 8,
+        "focus": "Aumento de carga e aproximação da falha técnica RIR 1-2",
+        "rirTargetMin": 1,
+        "rirTargetMax": 2
+      }
+    ],
+    "progressionRules": [
+      "Aumentar carga no equipamento assim que atingir o teto de repetições em todas as séries de trabalho com boa execução.",
+      "Manter descanso mínimo prescrito entre séries pesadas."
+    ],
+    "recoveryRecommendations": [
+      "Dormir de 7 a 8 horas por noite.",
+      "Consumir ingestão proteica equilibrada e hidratação adequada."
+    ]
+  },
+  "workoutPlan": {
+    "schemaVersion": 1,
+    "type": "workout-plan",
+    "planId": "plano-personalizado-upper-lower",
+    "name": "Upper/Lower Personalizado (Foco Ombros & Dorsais)",
+    "description": "Prescrição individualizada com ênfase nos deltoides laterais e largura dorsal",
+    "durationWeeks": 8,
+    "phases": [],
+    "days": [
+      {
+        "id": "dia-upper-a",
+        "name": "Upper A (Superior - Foco Ombros)",
+        "sequence": 1,
+        "suggestedWeekday": 1,
+        "exercises": [
+          {
+            "exerciseId": "elevacao-lateral-halteres",
+            "name": "Elevação Lateral com Halteres",
+            "loadMode": "per-dumbbell",
+            "order": 1,
+            "prescription": {
+              "sets": 4,
+              "repsMin": 12,
+              "repsMax": 15,
+              "targetRirMin": 1,
+              "targetRirMax": 2,
+              "restSeconds": 60
+            },
+            "alternativeExerciseIds": [],
+            "notes": "Pré-exaustão controlada para prioridade muscular."
+          },
+          {
+            "exerciseId": "supino-inclinado-halteres",
+            "name": "Supino Inclinado com Halteres",
+            "loadMode": "per-dumbbell",
+            "order": 2,
+            "prescription": {
+              "sets": 3,
+              "repsMin": 8,
+              "repsMax": 10,
+              "targetRirMin": 2,
+              "targetRirMax": 3,
+              "restSeconds": 90
+            },
+            "alternativeExerciseIds": ["supino-reto-barra"],
+            "notes": ""
+          },
+          {
+            "exerciseId": "puxada-alta-frontal",
+            "name": "Puxada Alta Frontal",
+            "loadMode": "machine",
+            "order": 3,
+            "prescription": {
+              "sets": 4,
+              "repsMin": 8,
+              "repsMax": 10,
+              "targetRirMin": 2,
+              "targetRirMax": 3,
+              "restSeconds": 90
+            },
+            "alternativeExerciseIds": ["remada-baixa-triangulo"],
+            "notes": "Puxar concentrando nas dorsais."
+          },
+          {
+            "exerciseId": "triceps-pulley-corda",
+            "name": "Tríceps Pulley com Corda",
+            "loadMode": "machine",
+            "order": 4,
+            "prescription": {
+              "sets": 3,
+              "repsMin": 10,
+              "repsMax": 12,
+              "targetRirMin": 1,
+              "targetRirMax": 2,
+              "restSeconds": 60
+            },
+            "alternativeExerciseIds": [],
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "id": "dia-lower-a",
+        "name": "Lower A (Inferior Completo)",
+        "sequence": 2,
+        "suggestedWeekday": 2,
+        "exercises": [
+          {
+            "exerciseId": "agachamento-livre-barra",
+            "name": "Agachamento Livre com Barra",
+            "loadMode": "total-weight",
+            "order": 1,
+            "prescription": {
+              "sets": 4,
+              "repsMin": 6,
+              "repsMax": 8,
+              "targetRirMin": 2,
+              "targetRirMax": 3,
+              "restSeconds": 150
+            },
+            "alternativeExerciseIds": ["leg-press-45"],
+            "notes": ""
+          },
+          {
+            "exerciseId": "mesa-flexora",
+            "name": "Mesa Flexora",
+            "loadMode": "machine",
+            "order": 2,
+            "prescription": {
+              "sets": 3,
+              "repsMin": 10,
+              "repsMax": 12,
+              "targetRirMin": 1,
+              "targetRirMax": 2,
+              "restSeconds": 60
+            },
+            "alternativeExerciseIds": ["stiff-barra"],
+            "notes": ""
+          },
+          {
+            "exerciseId": "panturrilha-em-pe-maquina",
+            "name": "Panturrilha em Pé na Máquina",
+            "loadMode": "machine",
+            "order": 3,
+            "prescription": {
+              "sets": 4,
+              "repsMin": 12,
+              "repsMax": 15,
+              "targetRirMin": 1,
+              "targetRirMax": 2,
+              "restSeconds": 60
+            },
+            "alternativeExerciseIds": [],
+            "notes": ""
+          }
+        ]
+      }
+    ]
+  },
+  "suggestedGoals": [
+    {
+      "type": "consistency",
+      "description": "Completar 4 treinos por semana sem faltas consecutivas",
+      "targetValue": 4,
+      "unit": "treinos/semana",
+      "targetDate": null
+    }
+  ],
+  "recommendations": [
+    "Priorizar qualidade de execução nas elevações laterais sem balanço de tronco.",
+    "Registrar cargas e repetições de cada série no Treine-me logo após o descanso."
+  ],
+  "followUp": {
+    "reviewFrequencyDays": 7,
+    "measurementFrequencyDays": 30
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "type": "workout-plan",
+  "planId": "modelo-full-body-3x",
+  "profileId": null,
+  "version": 1,
+  "name": "Full Body Essencial (3 dias)",
+  "description": "Modelo genérico balanceado de corpo inteiro para 3 vezes na semana (ex.: Segunda, Quarta e Sexta). Ideal para iniciantes e intermediários.",
+  "durationWeeks": 8,
+  "phases": [
+    {
+      "id": "adaptacao",
+      "name": "Fase de Adaptação",
+      "startWeek": 1,
+      "endWeek": 2
+    },
+    {
+      "id": "desenvolvimento",
+      "name": "Fase de Desenvolvimento",
+      "startWeek": 3,
+      "endWeek": 8
+    }
+  ],
+  "days": [
+    {
+      "id": "fb-dia-a",
+      "name": "Treino A — Foco Estabilidade",
+      "sequence": 1,
+      "suggestedWeekday": 1,
+      "exercises": [
+        {
+          "exerciseId": "agachamento-livre-barra",
+          "name": "Agachamento Livre com Barra",
+          "loadMode": "total-weight",
+          "order": 1,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 8,
+            "repsMax": 10,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 120
+          },
+          "alternativeExerciseIds": ["leg-press-45"],
+          "notes": "Aquecer bem tornozelos e quadris antes da carga efetiva."
+        },
+        {
+          "exerciseId": "supino-reto-barra",
+          "name": "Supino Reto com Barra",
+          "loadMode": "total-weight",
+          "order": 2,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 8,
+            "repsMax": 10,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 120
+          },
+          "alternativeExerciseIds": ["supino-inclinado-halteres"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "puxada-alta-frontal",
+          "name": "Puxada Alta Frontal",
+          "loadMode": "machine",
+          "order": 3,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 90
+          },
+          "alternativeExerciseIds": ["remada-baixa-triangulo"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "elevacao-lateral-halteres",
+          "name": "Elevação Lateral com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 4,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": [],
+          "notes": ""
+        },
+        {
+          "exerciseId": "prancha-isometrica",
+          "name": "Prancha Isométrica",
+          "loadMode": "duration",
+          "order": 5,
+          "prescription": {
+            "sets": 3,
+            "durationSecondsMin": 30,
+            "durationSecondsMax": 60,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": ["abdominal-infra-paralela"],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fb-dia-b",
+      "name": "Treino B — Foco Força & Tração",
+      "sequence": 2,
+      "suggestedWeekday": 3,
+      "exercises": [
+        {
+          "exerciseId": "stiff-barra",
+          "name": "Stiff com Barra",
+          "loadMode": "total-weight",
+          "order": 1,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 8,
+            "repsMax": 10,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 120
+          },
+          "alternativeExerciseIds": ["mesa-flexora"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "remada-curvada-barra",
+          "name": "Remada Curvada com Barra",
+          "loadMode": "total-weight",
+          "order": 2,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 8,
+            "repsMax": 10,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 90
+          },
+          "alternativeExerciseIds": ["remada-serrote-halteres"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "desenvolvimento-halteres",
+          "name": "Desenvolvimento com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 3,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 90
+          },
+          "alternativeExerciseIds": [],
+          "notes": ""
+        },
+        {
+          "exerciseId": "cadeira-extensora",
+          "name": "Cadeira Extensora",
+          "loadMode": "machine",
+          "order": 4,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": [],
+          "notes": ""
+        },
+        {
+          "exerciseId": "rosca-direta-barra-w",
+          "name": "Rosca Direta com Barra W",
+          "loadMode": "total-weight",
+          "order": 5,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": ["rosca-martelo-halteres"],
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "id": "fb-dia-c",
+      "name": "Treino C — Foco Hipertrofia Global",
+      "sequence": 3,
+      "suggestedWeekday": 5,
+      "exercises": [
+        {
+          "exerciseId": "leg-press-45",
+          "name": "Leg Press 45 Graus",
+          "loadMode": "machine",
+          "order": 1,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 120
+          },
+          "alternativeExerciseIds": ["agachamento-livre-barra"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "supino-inclinado-halteres",
+          "name": "Supino Inclinado com Halteres",
+          "loadMode": "per-dumbbell",
+          "order": 2,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 8,
+            "repsMax": 12,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 90
+          },
+          "alternativeExerciseIds": ["peck-deck"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "remada-baixa-triangulo",
+          "name": "Remada Baixa com Triângulo",
+          "loadMode": "machine",
+          "order": 3,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "targetRirMin": 2,
+            "targetRirMax": 3,
+            "restSeconds": 90
+          },
+          "alternativeExerciseIds": ["puxada-alta-frontal"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "triceps-pulley-corda",
+          "name": "Tríceps Pulley com Corda",
+          "loadMode": "machine",
+          "order": 4,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 10,
+            "repsMax": 12,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": ["triceps-testa-barra-w"],
+          "notes": ""
+        },
+        {
+          "exerciseId": "panturrilha-em-pe-maquina",
+          "name": "Panturrilha em Pé na Máquina",
+          "loadMode": "machine",
+          "order": 5,
+          "prescription": {
+            "sets": 3,
+            "repsMin": 12,
+            "repsMax": 15,
+            "targetRirMin": 1,
+            "targetRirMax": 2,
+            "restSeconds": 60
+          },
+          "alternativeExerciseIds": [],
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}

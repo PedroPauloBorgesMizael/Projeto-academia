@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/physical-assessment.schema.json",
+  "title": "PhysicalAssessment",
+  "description": "Avaliação física e análise de prioridades corporais no Treine-me",
+  "type": "object",
+  "required": ["schemaVersion", "type", "assessmentId", "profileId", "assessmentDate"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "physical-assessment"
+    },
+    "assessmentId": {
+      "type": "string"
+    },
+    "profileId": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "default": 1
+    },
+    "assessmentDate": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "primaryObjectives": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "secondaryObjectives": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "userObjectivesDescription": {
+      "type": "string"
+    },
+    "observedFeatures": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "strengths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "developmentPriorities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["muscleId", "priority"],
+        "properties": {
+          "muscleId": {
+            "type": "string",
+            "enum": [
+              "peitoral-superior", "peitoral", "deltoides-anteriores", "deltoides-laterais",
+              "deltoides-posteriores", "dorsais", "costas-superiores", "trapezio",
+              "biceps", "triceps", "antebracos", "abdomen", "lombar",
+              "quadriceps", "posteriores-coxa", "gluteos", "panturrilhas", "adutores", "abdutores"
+            ]
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "justification": { "type": "string" },
+          "suggestedStrategy": { "type": "string" },
+          "notes": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "proportionNotes": {
+      "type": "string"
+    },
+    "suggestedStrategy": {
+      "type": "string"
+    },
+    "trainingRecommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recoveryRecommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "assessmentLimitations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "nextReviewDate": {
+      "type": ["string", "null"]
+    },
+    "isCurrent": {
+      "type": "boolean",
+      "default": true
+    },
+    "createdAt": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

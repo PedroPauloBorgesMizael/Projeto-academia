@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://treine-me.local/schemas/training-update.schema.json",
+  "title": "TrainingUpdate",
+  "description": "Atualização periódica ou ajuste de prescrição gerado por IA externa após análise",
+  "type": "object",
+  "required": ["schemaVersion", "type", "updateId", "targetProfileId", "createdAt", "changes"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "type": {
+      "type": "string",
+      "const": "training-update"
+    },
+    "updateId": {
+      "type": "string"
+    },
+    "targetProfileId": {
+      "type": "string"
+    },
+    "referencePlanId": {
+      "type": ["string", "null"]
+    },
+    "referencePlanVersion": {
+      "type": ["integer", "null"]
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "justification": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "object",
+      "properties": {
+        "objectiveChanges": { "type": ["object", "null"] },
+        "strategyChanges": { "type": ["object", "null"] },
+        "newAssessment": { "type": ["object", "null"] },
+        "exerciseModifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["action"],
+            "properties": {
+              "action": { "type": "string", "enum": ["add", "remove", "replace", "adjust-volume", "adjust-intensity"] },
+              "dayId": { "type": "string" },
+              "targetExerciseId": { "type": "string" },
+              "newExerciseId": { "type": "string" },
+              "newPrescription": { "type": "object" },
+              "reason": { "type": "string" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "newWorkoutPlan": { "type": ["object", "null"] },
+        "generalRecommendations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "applied", "rejected"],
+      "default": "pending"
+    }
+  },
+  "additionalProperties": false
+}
