@@ -4,7 +4,7 @@
  */
 
 export const DB_NAME = 'TreineMeDB';
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 export const STORES = {
   PROFILES: 'profiles',
@@ -14,6 +14,8 @@ export const STORES = {
   MUSCLE_PRIORITIES: 'musclePriorities',
   TRAINING_STRATEGIES: 'trainingStrategies',
   EXERCISES: 'exercises',
+  EXERCISE_PREFERENCES: 'exercisePreferences',
+  SUBSTITUTION_HISTORY: 'substitutionHistory',
   PLANS: 'plans',
   PLAN_VERSIONS: 'planVersions',
   SCHEDULED_WORKOUTS: 'scheduledWorkouts',
@@ -65,7 +67,9 @@ export function openDatabase() {
 
     request.onupgradeneeded = (event) => {
       const db = event.target.result;
-      createSchema(db);
+      const transaction = event.target.transaction;
+      const oldVersion = event.oldVersion || 0;
+      createSchema(db, transaction, oldVersion);
     };
   });
 }
@@ -81,10 +85,12 @@ export function closeDatabase() {
 }
 
 /**
- * Criação formal de todas as tabelas e índices
+ * Criação formal de todas as tabelas, índices e migrações incrementais sem perda de dados
  * @param {IDBDatabase} db
+ * @param {IDBTransaction} transaction
+ * @param {number} oldVersion
  */
-function createSchema(db) {
+function createSchema(db, transaction, oldVersion = 0) {
   // 1. Profiles
   if (!db.objectStoreNames.contains(STORES.PROFILES)) {
     const store = db.createObjectStore(STORES.PROFILES, { keyPath: 'id' });
@@ -128,10 +134,38 @@ function createSchema(db) {
   }
 
   // 7. Exercises (catálogo geral e exercícios customizados por profileId)
+  let exercisesStore;
   if (!db.objectStoreNames.contains(STORES.EXERCISES)) {
-    const store = db.createObjectStore(STORES.EXERCISES, { keyPath: 'id' });
-    store.createIndex('primaryMuscle', 'primaryMuscle', { unique: false });
+    exercisesStore = db.createObjectStore(STORES.EXERCISES, { keyPath: 'id' });
+    exercisesStore.createIndex('primaryMuscle', 'primaryMuscle', { unique: false });
+    exercisesStore.createIndex('profileId', 'profileId', { unique: false });
+  } else if (transaction) {
+    exercisesStore = transaction.objectStore(STORES.EXERCISES);
+  }
+  if (exercisesStore) {
+    if (!exercisesStore.indexNames.contains('equipment')) {
+      exercisesStore.createIndex('equipment', 'equipment', { unique: false });
+    }
+    if (!exercisesStore.indexNames.contains('movementPattern')) {
+      exercisesStore.createIndex('movementPattern', 'movementPattern', { unique: false });
+    }
+  }
+
+  // 7b. Exercise Preferences (favoritos, alternativas preferidas, evitados, rótulo de máquina por perfil) — Migração v2
+  if (!db.objectStoreNames.contains(STORES.EXERCISE_PREFERENCES)) {
+    const store = db.createObjectStore(STORES.EXERCISE_PREFERENCES, { keyPath: 'id' });
     store.createIndex('profileId', 'profileId', { unique: false });
+    store.createIndex('exerciseId', 'exerciseId', { unique: false });
+  }
+
+  // 7c. Substitution History (rastreabilidade de substituições por perfil) — Migração v2
+  if (!db.objectStoreNames.contains(STORES.SUBSTITUTION_HISTORY)) {
+    const store = db.createObjectStore(STORES.SUBSTITUTION_HISTORY, { keyPath: 'id' });
+    store.createIndex('profileId', 'profileId', { unique: false });
+    store.createIndex('sessionId', 'sessionId', { unique: false });
+    store.createIndex('fromExerciseId', 'fromExerciseId', { unique: false });
+    store.createIndex('toExerciseId', 'toExerciseId', { unique: false });
+    store.createIndex('createdAt', 'createdAt', { unique: false });
   }
 
   // 8. Plans
@@ -247,7 +281,28 @@ function createSchema(db) {
   }
 
   // 23. Migrations
+  let migrationsStore;
   if (!db.objectStoreNames.contains(STORES.MIGRATIONS)) {
-    db.createObjectStore(STORES.MIGRATIONS, { keyPath: 'version' });
+    migrationsStore = db.createObjectStore(STORES.MIGRATIONS, { keyPath: 'version' });
+  } else if (transaction) {
+    migrationsStore = transaction.objectStore(STORES.MIGRATIONS);
+  }
+
+  if (migrationsStore) {
+    const now = new Date().toISOString();
+    if (oldVersion < 1) {
+      migrationsStore.put({
+        version: 1,
+        appliedAt: now,
+        description: 'Schema inicial Treine-me (23 object stores)'
+      });
+    }
+    if (oldVersion < 2) {
+      migrationsStore.put({
+        version: 2,
+        appliedAt: now,
+        description: 'Treine-me v0.10.0: índices equipment/movementPattern em exercises, stores exercisePreferences e substitutionHistory'
+      });
+    }
   }
 }

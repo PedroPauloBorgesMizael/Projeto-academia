@@ -182,3 +182,251 @@
   justify-content: space-between;
   width: 100%;
 }
+
+/* =========================================================
+ * TREINE-ME v0.10.0 — Biblioteca, Alternativas & Editor
+ * ========================================================= */
+.flex-1 { flex: 1; }
+.flex-wrap { flex-wrap: wrap; }
+.gap-1 { gap: var(--spacing-1); }
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-main { color: var(--text-main); }
+.text-warning { color: var(--warning); }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.block { display: block; }
+.p-2 { padding: var(--spacing-2); }
+.p-3 { padding: var(--spacing-3); }
+.py-1 { padding-top: var(--spacing-1); padding-bottom: var(--spacing-1); }
+.py-4 { padding-top: var(--spacing-4); padding-bottom: var(--spacing-4); }
+.rounded { border-radius: var(--radius-sm); }
+.uppercase { text-transform: uppercase; }
+.tracking-wider { letter-spacing: 0.05em; }
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0 var(--spacing-3);
+  font-size: var(--font-size-xs);
+}
+
+.btn-xs {
+  min-height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  font-size: 11px;
+  border-radius: var(--radius-sm);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.header-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  color: var(--text-main);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.header-pill-btn:hover,
+.header-pill-btn.active {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Chips de filtro horizontais */
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 34px;
+  transition: all 0.15s ease;
+}
+
+.chip.active {
+  background: rgba(188, 243, 107, 0.18);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Cards de exercício na biblioteca */
+.exercise-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.exercise-list-item:hover {
+  border-color: rgba(188, 243, 107, 0.45);
+  background: var(--surface-secondary);
+}
+
+.exercise-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--surface-secondary);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Badges de nível de equivalência */
+.tier-badge-direct {
+  background: rgba(188, 243, 107, 0.18);
+  color: var(--primary);
+  border: 1px solid rgba(188, 243, 107, 0.35);
+}
+
+.tier-badge-different-equipment {
+  background: rgba(76, 175, 117, 0.16);
+  color: var(--success);
+  border: 1px solid rgba(76, 175, 117, 0.35);
+}
+
+.tier-badge-movement-adaptation {
+  background: rgba(230, 180, 80, 0.16);
+  color: var(--warning);
+  border: 1px solid rgba(230, 180, 80, 0.35);
+}
+
+.tier-badge-same-muscle {
+  background: rgba(244, 245, 244, 0.08);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+/* Barra fixa de salvar mudanças no Editor de Fichas */
+.sticky-save-bar {
+  position: sticky;
+  bottom: calc(var(--nav-height) + var(--safe-bottom) + 18px);
+  z-index: 90;
+  background: rgba(20, 24, 20, 0.96);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  box-shadow: var(--shadow-lg), 0 0 18px var(--primary-glow);
+}
+
+/* Barras de volume muscular */
+.muscle-bar-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.muscle-bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--radius-full);
+  transition: width 0.25s ease;
+}
+
+.muscle-bar-fill-secondary {
+  height: 100%;
+  background: rgba(188, 243, 107, 0.4);
+  border-radius: var(--radius-full);
+}
+
+/* Exercício parcialmente substituído / pulado na sessão */
+.workout-exercise-card.partially-substituted {
+  border-color: rgba(230, 180, 80, 0.4);
+  background-color: rgba(230, 180, 80, 0.05);
+}
+
+.workout-exercise-card.skipped-exercise {
+  opacity: 0.55;
+  border-style: dashed;
+}
+
+.set-type-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.set-type-warmup {
+  background: rgba(230, 180, 80, 0.2);
+  color: var(--warning);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--spacing-2);
+}
+
+.safety-alert-box {
+  background: rgba(225, 107, 107, 0.12);
+  border: 1px solid rgba(225, 107, 107, 0.4);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3);
+  color: #ffd0d0;
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
+}
+
+.info-banner-box {
+  background: rgba(188, 243, 107, 0.08);
+  border: 1px solid rgba(188, 243, 107, 0.25);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.modal-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-3);
+  padding-bottom: var(--spacing-2);
+  border-bottom: 1px solid var(--border);
+}

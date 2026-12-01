@@ -51,17 +51,42 @@
         "adherenceRatePercentage": { "type": "number" },
         "totalVolumeKg": { "type": "number" },
         "totalSetsCompleted": { "type": "integer" },
+        "totalSetsPlanned": { "type": "integer" },
+        "totalSetsUncompleted": { "type": "integer" },
+        "substitutionsCount": { "type": "integer" },
+        "permanentChangesCount": { "type": "integer" },
+        "temporaryAdjustmentsCount": { "type": "integer" },
         "averageSessionDurationMinutes": { "type": "number" }
       },
-      "additionalProperties": false
+      "additionalProperties": true
     },
     "sessionDetails": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "planChanges": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "substitutionsSummary": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "exerciseLoadHistory": {
       "type": "array",
       "items": { "type": "object" }
     },
     "muscleVolumeDistribution": {
       "type": "object",
       "additionalProperties": { "type": "integer" }
+    },
+    "secondaryMuscleVolumeDistribution": {
+      "type": "object",
+      "additionalProperties": { "type": "integer" }
+    },
+    "priorityComparison": {
+      "type": "array",
+      "items": { "type": "object" }
     },
     "bodyEvolution": {
       "type": "object",

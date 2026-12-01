@@ -290,6 +290,116 @@ export class ImportExportService {
   }
 
   /**
+   * Exporta ficha de treino em formato JSON compatível com workout-plan.schema.json
+   * Preserva todas as edições, alternativas, séries de aquecimento e observações.
+   * @param {object} plan
+   * @returns {object}
+   */
+  static exportWorkoutPlanToJson(plan) {
+    return {
+      schemaVersion: 1,
+      type: 'workout-plan',
+      planId: plan.planId || plan.id || `plan-${Date.now()}`,
+      profileId: null, // Não expõe ID interno ao exportar para compartilhamento/reimportação
+      version: plan.version || 1,
+      name: plan.name || 'Ficha de Treino',
+      description: plan.description || '',
+      durationWeeks: plan.durationWeeks || 8,
+      weeklyFrequency: plan.weeklyFrequency || (plan.days?.length || 3),
+      startDate: plan.startDate || null,
+      endDate: plan.endDate || null,
+      isActive: true,
+      phases: Array.isArray(plan.phases) ? plan.phases : [],
+      days: (plan.days || []).map((day, dIdx) => ({
+        id: day.id || `dia-${dIdx + 1}`,
+        name: day.name || `Treino ${dIdx + 1}`,
+        sequence: day.sequence || (dIdx + 1),
+        suggestedWeekday: day.suggestedWeekday !== undefined ? day.suggestedWeekday : null,
+        muscleFocus: day.muscleFocus || '',
+        exercises: (day.exercises || []).map((ex, eIdx) => ({
+          exerciseId: ex.exerciseId,
+          name: ex.name,
+          loadMode: ex.loadMode || 'per-dumbbell',
+          order: ex.order || (eIdx + 1),
+          prescription: {
+            warmupSets: ex.prescription?.warmupSets ?? 0,
+            sets: ex.prescription?.sets ?? 3,
+            repsMin: ex.prescription?.repsMin ?? null,
+            repsMax: ex.prescription?.repsMax ?? null,
+            durationSecondsMin: ex.prescription?.durationSecondsMin ?? null,
+            durationSecondsMax: ex.prescription?.durationSecondsMax ?? null,
+            targetRirMin: ex.prescription?.targetRirMin ?? null,
+            targetRirMax: ex.prescription?.targetRirMax ?? null,
+            restSeconds: ex.prescription?.restSeconds ?? 90
+          },
+          alternativeExerciseIds: Array.isArray(ex.alternativeExerciseIds) ? [...ex.alternativeExerciseIds] : [],
+          notes: ex.notes || '',
+          personalNotes: ex.personalNotes || ''
+        }))
+      }))
+    };
+  }
+
+  /**
+   * Aplica um objeto training-update sobre uma ficha existente (sem perder integridade)
+   * @param {object} currentPlan
+   * @param {object} trainingUpdate
+   * @param {Map<string, object>} [catalogMap]
+   * @returns {object} Nova estrutura de ficha pronta para versionamento no PlanRepository
+   */
+  static applyTrainingUpdateToPlan(currentPlan, trainingUpdate, catalogMap = new Map()) {
+    if (trainingUpdate?.changes?.newWorkoutPlan) {
+      return {
+        ...trainingUpdate.changes.newWorkoutPlan,
+        id: currentPlan?.id || trainingUpdate.changes.newWorkoutPlan.planId,
+        planId: currentPlan?.planId || currentPlan?.id || trainingUpdate.changes.newWorkoutPlan.planId
+      };
+    }
+
+    const updated = JSON.parse(JSON.stringify(currentPlan));
+    const mods = trainingUpdate?.changes?.exerciseModifications || [];
+
+    for (const mod of mods) {
+      const day = (updated.days || []).find((d) => d.id === mod.dayId) || updated.days?.[0];
+      if (!day) continue;
+
+      if (mod.action === 'replace') {
+        const idx = day.exercises.findIndex((e) => e.exerciseId === mod.targetExerciseId);
+        if (idx !== -1 && mod.newExerciseId) {
+          const meta = catalogMap.get(mod.newExerciseId);
+          day.exercises[idx] = {
+            ...day.exercises[idx],
+            exerciseId: mod.newExerciseId,
+            name: meta?.name || mod.newExerciseId,
+            loadMode: meta?.loadMode || day.exercises[idx].loadMode,
+            prescription: mod.newPrescription ? { ...day.exercises[idx].prescription, ...mod.newPrescription } : day.exercises[idx].prescription
+          };
+        }
+      } else if (mod.action === 'remove') {
+        day.exercises = day.exercises.filter((e) => e.exerciseId !== mod.targetExerciseId);
+      } else if (mod.action === 'add' && mod.newExerciseId) {
+        const meta = catalogMap.get(mod.newExerciseId);
+        day.exercises.push({
+          exerciseId: mod.newExerciseId,
+          name: meta?.name || mod.newExerciseId,
+          loadMode: meta?.loadMode || 'per-dumbbell',
+          order: day.exercises.length + 1,
+          prescription: mod.newPrescription || { sets: 3, repsMin: 8, repsMax: 12, restSeconds: 90 },
+          alternativeExerciseIds: meta?.alternatives?.slice(0, 3) || [],
+          notes: mod.reason || ''
+        });
+      } else if ((mod.action === 'adjust-volume' || mod.action === 'adjust-intensity') && mod.newPrescription) {
+        const target = day.exercises.find((e) => e.exerciseId === mod.targetExerciseId);
+        if (target) {
+          target.prescription = { ...target.prescription, ...mod.newPrescription };
+        }
+      }
+    }
+
+    return updated;
+  }
+
+  /**
    * Exporta ficha de treino em formato CSV seguro
    * @param {object} plan
    * @returns {string}

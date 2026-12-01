@@ -1,6 +1,6 @@
 {
   "name": "treine-me",
-  "version": "1.0.0",
+  "version": "0.10.0",
   "description": "Plataforma Local-First de treinamento, evolução física e acompanhamento personalizado por IA externa",
   "main": "index.html",
   "type": "module",

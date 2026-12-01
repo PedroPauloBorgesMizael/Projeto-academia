@@ -1,44 +1,46 @@
-# ROADMAP.md — Roteiro de Entrega do Treine-me v1.0
+# ROADMAP.md — Roteiro de Entrega do Treine-me
 
-## Marco 1: Fundação & Isolamento (Bloco A)
-- [x] Criação da estrutura de pastas e governança (`AGENTS.md`, `PROJECT_STATE.md`, `ROADMAP.md`)
-- [x] Dependências de teste e bibliotecas vendor offline (`chart.umd.js`, `xlsx.full.min.js`)
-- [x] Definição formal dos 8 JSON Schemas versionados
-- [x] Camada de dados IndexedDB com 23 Object Stores e isolamento estrito por `profileId`
-- [x] Módulo de Segurança (WebCrypto PBKDF2/Salt para PIN e AES-GCM para backups)
-- [x] Repositórios com transações atômicas e exclusão em cascata
-- [x] Design System CSS Mobile-First (variáveis esportivas escuras, safe areas do iPhone, acessibilidade)
-- [x] Onboarding Multimodal (IA Prompt/JSON, Manual Guiado com preenchimento parcial, Restauração de Backup)
+## Versão 1.0 (Base Local-First) — Concluído
+- [x] Fundação Local-First, Design System Mobile-First, IndexedDB v1 (23 stores), Multi-Perfil com PIN PBKDF2
+- [x] Onboarding Multimodal, Avaliações Físicas, Prioridades Musculares, Mapa SVG
+- [x] Execução em Tempo Real (Modo Geral/Focado), Cronômetro por timestamps absolutos, Motor de Progressão
+- [x] Evolução Corporal (Chart.js), Fotos Locais, PRs, Backups AES-GCM 256 bits, Excel/CSV/JSON e PWA
 
-## Marco 2: Personalização & Assistente Externo (Bloco B)
-- [x] Módulo de Avaliação Física e Histórico de Reavaliações
-- [x] Módulo de Prioridades Musculares (níveis 1 a 5)
-- [x] Módulo de Estratégias e Periodização (Full Body, Upper/Lower, PPL, etc.)
-- [x] Módulo "Meu Personal" (exportação/importação de pacotes e relatórios)
-- [x] Gerador dinâmico de Prompts oficiais para ChatGPT (`PromptGenerator.js`)
+## Versão 0.10.0 — Autonomia de Treinamento (Concluído)
+### Bloco A — Auditoria e Modelagem
+- [x] Auditoria completa do catálogo, persistência, contratos e fluxos reais
+- [x] Migração formal IndexedDB v1 → v2 (`exercisePreferences`, `substitutionHistory`, índices `equipment` e `movementPattern`) sem perda de dados
 
-## Marco 3: Treinamento & Execução em Tempo Real (Bloco C)
-- [x] Biblioteca de 60+ Exercícios fundamentais com dados biomecânicos e alternativas
-- [x] Gerenciador de Fichas (versões, fases, descansos, cargas por halter/máquina/barra)
-- [x] Tela de Execução de Treino em tempo real (Modo Focado 1 exercício e Modo Geral todos na tela)
-- [x] Cronômetro Inteligente com timestamps absolutos, sem travar no iOS/background
-- [x] Motor Determinístico de Progressão de Carga (aumento, manutenção, deload, trava por dor)
-- [x] Recuperação instantânea de sessão ativa após fechamento acidental
+### Bloco B — Catálogo Ampliado & Biblioteca de Exercícios
+- [x] Ampliação do catálogo nativo para 188 exercícios distintos nos 19 grupos musculares oficiais (100% com >= 3 alternativas válidas)
+- [x] Preservação de todos os 25 `exerciseId`s legados e sincronização versionada segura sem sobrescrever exercícios personalizados
+- [x] Tela Biblioteca de Exercícios com pesquisa tolerante a acentos/caixa/sinônimos, filtros, favoritos, detalhes, histórico individual, alternativas e cadastro personalizado isolado por perfil
 
-## Marco 4: Histórico & Evolução Corporal (Blocos D & E)
-- [x] Calendário interativo de treinos e frequência semanal/mensal
-- [x] Avaliação pós-treino (esforço percebido RPE, disposição, dor, observações)
-- [x] Evolução Corporal: Peso com gráficos temporais Chart.js e médias
-- [x] Circunferências corporais e histórico
-- [x] Fotos comparativas locais com privacidade e sem envio para nuvem
-- [x] Mapa Muscular Anatômico SVG (frente e costas) com modos "Prioridades" e "Volume Treinado"
-- [x] Metas individuais e Recordes Pessoais (PRs) automáticos
+### Bloco C — Alternativas Inteligentes & Substituição em Sessão
+- [x] Serviço de alternativas (`AlternativeExerciseService`) com 4 níveis de equivalência, justificativa, diferenças de execução e aviso de segurança em dor
+- [x] Substituição durante sessão com Opção A (somente hoje), Opção B (alterar ficha com nova versão) e Opção C (alternativa favorita)
+- [x] Preservação integral de séries concluídas em substituições parciais (zero duplicidade de volume), suporte a substituições consecutivas e retorno ao exercício original
+- [x] Bloqueio de cópia cega em mudança de modalidade (`reps` ↔ `duration`)
 
-## Marco 5: Interoperabilidade, PWA & Homologação (Blocos F & G)
-- [x] Importador/Exportador completo (JSON, Excel XLSX funcional com 7 abas, CSV)
-- [x] Sanitização contra XSS e CSV Formula Injection
-- [x] Gerador de Relatório Semanal consolidado (Markdown, JSON, Texto)
-- [x] Backups Criptografados (AES-GCM com chave do usuário) e Restauração Transacional
-- [x] PWA: Web App Manifest standalone, Service Worker offline com Cache API, Ícones SVG/PNG
-- [x] Suíte de Testes Automatizados com Vitest cobrindo 100% dos fluxos críticos (18/18 testes)
-- [x] Documentação completa (`ARCHITECTURE.md`, `DATA_MODEL.md`, `SECURITY.md`, `AI_INTEGRATION.md`, `AI_PROMPTS.md`, `USER_GUIDE.md`)
+### Bloco D — Editor Completo de Fichas & Ajustes Temporários no Treino
+- [x] Editor completo de fichas (`PlanEditorView`): criar, renomear, editar, duplicar, arquivar, reativar, exportar
+- [x] Gerenciamento de dias (criar, remover, renomear, reordenar por botões, dia sugerido, foco muscular)
+- [x] Gerenciamento de exercícios e prescrição detalhada (aquecimento, séries, reps/duração, RIR, descanso, carga, alternativas, observações) com validação
+- [x] Indicadores de planejamento muscular (séries diretas, secundárias separadas, frequência semanal, duração estimada e comparação informativa com prioridades)
+- [x] Edição temporária durante sessão ativa (`SessionAdjustmentModal`) com proteção contra exclusão silenciosa de séries concluídas
+
+### Bloco E — Versionamento, Histórico Independente & Progressão
+- [x] Versionamento imutável em `planVersions` com origem, motivo, diff e restauração criando nova versão
+- [x] Histórico estritamente independente por `exerciseId` (`ExerciseHistoryService`) com rótulo opcional de máquina e estado explícito de primeira execução
+- [x] Motor de progressão (`ProgressionEngine`) atualizado para comparabilidade estrita por `exerciseId` e suporte a exercícios por duração
+
+### Bloco F — Integração IA & Relatórios Semanais
+- [x] `PromptGenerator` v0.10.0 com catálogo compacto e diretrizes de alternativas oficiais
+- [x] Exportação de catálogo compacto, filtrado por equipamentos, completo, personalizados e contrato JSON
+- [x] Relatórios semanais fiéis refletindo substituições parciais/totais, alterações manuais, cargas individuais e volume muscular direto/secundário
+- [x] Importação funcional de `training-update` em Meu Personal
+
+### Bloco G — Homologação & PWA Offline
+- [x] 43 testes automatizados Vitest aprovados (0 falhas)
+- [x] Testes reais em navegador Chromium (viewport iPhone 390×844, 0 erros de console)
+- [x] Service Worker `treine-me-v0.10.0` (55 arquivos verificados) e documentação completa

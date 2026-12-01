@@ -1,9 +1,10 @@
 /**
- * Service Worker do Treine-me v1.0
+ * Service Worker do Treine-me v0.10.0
  * Garante funcionamento offline 100%, cache versionado e compatibilidade com subdiretórios
+ * Atualizações em background sem recarregar nem interromper sessões ativas.
  */
 
-const CACHE_NAME = 'treine-me-v1.0.0';
+const CACHE_NAME = 'treine-me-v0.10.0';
 
 // Lista de arquivos estáticos indispensáveis ao funcionamento offline
 const PRECACHE_ASSETS = [
@@ -24,6 +25,8 @@ const PRECACHE_ASSETS = [
   './data/generic-plans/full-body-3x.json',
   './data/generic-plans/upper-lower-4x.json',
   './data/generic-plans/template-vazio.json',
+  './schemas/workout-plan.schema.json',
+  './schemas/weekly-report.schema.json',
   './templates/modelo-treino.csv',
   './templates/modelo-treino.json',
   './templates/modelo-personalizacao.json',
@@ -38,17 +41,26 @@ const PRECACHE_ASSETS = [
   './js/repositories/AssessmentRepository.js',
   './js/repositories/StrategyRepository.js',
   './js/repositories/ExerciseRepository.js',
+  './js/repositories/ExercisePreferenceRepository.js',
   './js/repositories/PlanRepository.js',
   './js/repositories/WorkoutSessionRepository.js',
   './js/repositories/BodyEvolutionRepository.js',
   './js/repositories/GoalRepository.js',
   './js/repositories/ReportRepository.js',
+  './js/services/CatalogService.js',
+  './js/services/AlternativeExerciseService.js',
+  './js/services/ExerciseHistoryService.js',
+  './js/services/PlanAnalyticsService.js',
   './js/services/ProgressionEngine.js',
   './js/services/RestTimer.js',
   './js/services/PromptGenerator.js',
   './js/services/WeeklyReportService.js',
   './js/services/ImportExportService.js',
   './js/services/BackupService.js',
+  './js/views/LibraryView.js',
+  './js/views/PlanEditorView.js',
+  './js/views/SubstitutionModal.js',
+  './js/views/SessionAdjustmentModal.js',
   './js/components/icons.js',
   './js/components/MuscleMap.js'
 ];

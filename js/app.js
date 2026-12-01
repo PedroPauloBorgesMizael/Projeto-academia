@@ -3,7 +3,8 @@ import { ProfileRepository } from './repositories/ProfileRepository.js';
 import { SettingsRepository } from './repositories/SettingsRepository.js';
 import { AssessmentRepository } from './repositories/AssessmentRepository.js';
 import { StrategyRepository } from './repositories/StrategyRepository.js';
-import { ExerciseRepository } from './repositories/ExerciseRepository.js';
+import { ExerciseRepository, NATIVE_CATALOG_VERSION } from './repositories/ExerciseRepository.js';
+import { ExercisePreferenceRepository } from './repositories/ExercisePreferenceRepository.js';
 import { PlanRepository } from './repositories/PlanRepository.js';
 import { WorkoutSessionRepository } from './repositories/WorkoutSessionRepository.js';
 import { BodyEvolutionRepository } from './repositories/BodyEvolutionRepository.js';
@@ -19,6 +20,7 @@ class TreineMeApp {
     this.assessmentRepo = new AssessmentRepository();
     this.strategyRepo = new StrategyRepository();
     this.exerciseRepo = new ExerciseRepository();
+    this.preferenceRepo = new ExercisePreferenceRepository();
     this.planRepo = new PlanRepository();
     this.sessionRepo = new WorkoutSessionRepository();
     this.bodyRepo = new BodyEvolutionRepository();
@@ -39,15 +41,15 @@ class TreineMeApp {
     try {
       await openDatabase();
 
-      // Seed do catálogo de exercícios
+      // Sincronização versionada do catálogo nativo (sem tocar em exercícios customizados)
       try {
         const resp = await fetch('data/exercises.json');
         if (resp.ok) {
           const exercisesData = await resp.json();
-          await this.exerciseRepo.seedCatalogIfEmpty(exercisesData);
+          await this.exerciseRepo.syncNativeCatalog(exercisesData, NATIVE_CATALOG_VERSION);
         }
       } catch (err) {
-        console.warn('Seed de exercícios pulado ou indisponível:', err);
+        console.warn('Sincronização do catálogo pulada ou offline:', err);
       }
 
       // Inicializa Perfil Ativo
@@ -108,6 +110,13 @@ class TreineMeApp {
           this.router.navigateTo(targetView);
         }
       });
+    });
+
+    // Clique no atalho da Biblioteca no topo
+    document.getElementById('library-btn')?.addEventListener('click', async () => {
+      const active = await this.getActiveProfile();
+      if (!active) return;
+      this.router.navigateTo('library');
     });
 
     // Clique no seletor de perfil no topo
